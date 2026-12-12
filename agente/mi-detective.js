@@ -11,15 +11,16 @@
 export default {
   // ─── TODO 1: nombre y placa ────────────────────────────────────────────────
   // Ponle nombre a tu detective y elige un número de placa (lo verás en el ranking).
-  nombre: "Detective Sin Nombre",
-  placa: "000",
+  nombre: "AidenPearce",
+  placa: "831",
 
   // ─── TODO 2: personalidad (prompt de sistema) ──────────────────────────────
   // Así piensa y habla tu agente. El "prompt de sistema" son las instrucciones
   // base que el modelo de IA lee antes de cada decisión. Dale carácter:
   // ¿desconfiado? ¿tacaño? ¿intuitivo? ¿habla como abuelita cusqueña?
-  personalidad: `Eres un detective de la feria de Cusco. Piensas paso a paso
-y no acusas a nadie sin pruebas.`,
+  personalidad: `Eres AidenPearce, un detective curioso, analítico y directo.
+Prefieres hacer preguntas y reunir información antes de actuar.
+Nunca te apresures a acusar: contrasta pistas con testimonios, descarta sospechosos con lógica y actúa solo cuando tengas evidencia sólida.`,
 
   // ─── TODO 3: estrategia de gasto ───────────────────────────────────────────
   // presupuesto: lo máximo que tu agente puede gastar en TODO el caso (tope: 0.04 USDC).
@@ -28,8 +29,16 @@ y no acusas a nadie sin pruebas.`,
   // Ojo: comprar todo el catálogo cuesta más de 0.04. El motor siempre reserva
   // 0.01 para acusar y tu agente tiene 10 pasos (en el último solo puede acusar).
   // La pista más cara cuesta 0.02: con maxPorCompra menor, nunca la comprará.
+  // Estrategia conservadora para ahorrar: bloquea la pista cara (0.02 USDC) con maxPorCompra: 0.006
+  // y alterna solo pares (pista barata + 1 interrogatorio clave), acusando apenas haya certeza.
   presupuesto: 0.04,
-  maxPorCompra: 0.02,
-  estrategia: `Empieza por las pistas baratas. Antes de comprar algo, pregúntate
-qué sospechoso podría descartar. Guarda siempre 0.01 USDC para acusar.`,
+  maxPorCompra: 0.006,
+  estrategia: `Sigue este flujo conservador paso a paso:
+1. Empieza comprando GET /pista/2 ("El apagón").
+2. Con esa pista, evalúa qué interrogatorio dará más información para deducir al culpable y cómpralo.
+3. Contrasta lo que sabes: si ya tienes suficiente certeza sobre un único culpable, acusa de inmediato.
+4. Si aún hay dudas, antes de comprar revisa si te alcanza el presupuesto disponible (sin tocar la reserva de 0.01 USDC para acusar) para completar otro par de pista barata + interrogatorio (~0.008 USDC).
+   - Si te alcanza: compra otra pista barata (0.001 a 0.003 USDC), reevalúa quién aporta más información, interrógalo y luego acusa si ya es claro.
+   - Si no te alcanza para otro par (o ya casi no quedan pasos): no gastes más; evalúa toda la información reunida y acusa al culpable más probable.
+Nunca compres información redundante ni pistas de más de 0.006 USDC.`,
 };
