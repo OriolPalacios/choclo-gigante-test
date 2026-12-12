@@ -29,8 +29,10 @@ Nunca te apresures a acusar: contrasta pistas con testimonios, descarta sospecho
   // Ojo: comprar todo el catálogo cuesta más de 0.04. El motor siempre reserva
   // 0.01 para acusar y tu agente tiene 10 pasos (en el último solo puede acusar).
   // La pista más cara cuesta 0.02: con maxPorCompra menor, nunca la comprará.
-  // Estrategia conservadora para ahorrar: bloquea la pista cara (0.02 USDC) con maxPorCompra: 0.006
-  // y alterna solo pares (pista barata + 1 interrogatorio clave), acusando apenas haya certeza.
+  // Por qué ahorra esta estrategia (Detective eficiente):
+  // - maxPorCompra: 0.006 bloquea la pista más cara (Pista 5, 0.02 USDC), ahorrando la mitad del presupuesto.
+  // - Alternar pares de pista barata (0.001–0.003) + 1 interrogatorio clave evita compras redundantes y
+  //   permite resolver el caso contrastando pruebas sin comprar todo el catálogo (0.0536 USDC).
   presupuesto: 0.04,
   maxPorCompra: 0.006,
   estrategia: `Sigue este flujo conservador paso a paso:
